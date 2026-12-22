@@ -1,0 +1,16 @@
+# Собирает программу с нуля на чистом компьютере GitHub и прогоняет тесты.
+name: build
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustc -vV
+      - run: cargo build --release --locked
+      - run: cargo test --release --locked --no-fail-fast
